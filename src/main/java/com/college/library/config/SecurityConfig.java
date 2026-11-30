@@ -24,11 +24,15 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/catalog/wishlist/**", "/catalog/purchase-requests/**", "/api/v1/catalog/wishlist/**").authenticated()
+                .requestMatchers("/api/v1/catalog/import-csv", "/api/v1/catalog/export-csv").hasAnyRole("ADMIN", "LIBRARIAN", "SUPER_ADMIN", "LIBRARY_ADMIN")
                 .requestMatchers(
                     "/", "/login", "/register",
                     "/css/**", "/images/**", "/favicon.ico", "/manifest.json", "/sw.js", "/offline.html",
                     "/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html",
-                    "/actuator/health", "/error"
+                    "/actuator/health", "/error",
+                    "/catalog", "/catalog/**",
+                    "/api/v1/catalog/**"
                 ).permitAll()
                 .requestMatchers("/admin/policies/**").hasAnyRole("ADMIN", "LIBRARIAN", "SUPER_ADMIN", "LIBRARY_ADMIN")
                 .requestMatchers("/admin/**").hasAnyRole("ADMIN", "SUPER_ADMIN", "LIBRARY_ADMIN")

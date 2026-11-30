@@ -180,11 +180,6 @@ public class SystemBootstrapService implements CommandLineRunner {
     }
 
     private void bootstrapDevSampleCatalog() {
-        boolean isProd = Arrays.asList(environment.getActiveProfiles()).contains("prod");
-        if (isProd) {
-            return; // Production strictly starts with empty catalog
-        }
-
         TenantContext.setTenantId(TenantContext.DEFAULT_TENANT_ID);
         try {
             if (bookRepository.countByTenantId(TenantContext.DEFAULT_TENANT_ID) == 0) {
@@ -204,7 +199,7 @@ public class SystemBootstrapService implements CommandLineRunner {
                         "9780205309023", "Literature", "Pearson", 1999, 5);
                 seedBook("Linear Algebra and Its Applications", "David C. Lay, Steven R. Lay, Judi J. McDonald",
                         "9780321982384", "Mathematics", "Pearson", 2015, 4);
-                log.info("Sample catalog seeded with copy-level barcodes for development.");
+                log.info("Catalog seeded with initial sample collection and copy-level barcodes.");
             }
         } finally {
             TenantContext.clear();

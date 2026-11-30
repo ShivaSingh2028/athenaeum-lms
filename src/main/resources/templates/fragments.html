@@ -34,13 +34,13 @@
             </a>
         </div>
         <nav class="nav-links" aria-label="Primary Links">
-            <a th:href="@{/dashboard}" th:text="#{nav.dashboard}">Dashboard</a>
+            <a th:href="@{/dashboard}" sec:authorize="isAuthenticated()" th:text="#{nav.dashboard}">Dashboard</a>
             <a th:href="@{/catalog}" th:text="#{nav.discovery}">Discovery</a>
             <a th:href="@{/books}" sec:authorize="hasAnyRole('ADMIN','LIBRARIAN','SUPER_ADMIN','LIBRARY_ADMIN')" th:text="#{nav.inventory}">Inventory</a>
             <a th:href="@{/circulation/desk}" sec:authorize="hasAnyRole('ADMIN','LIBRARIAN','SUPER_ADMIN','LIBRARY_ADMIN')" th:text="#{nav.frontdesk}">Front Desk</a>
             <a th:href="@{/transactions/my}" sec:authorize="hasAnyRole('STUDENT','MEMBER')" th:text="#{nav.myloans}">My Loans</a>
             <a th:href="@{/catalog/wishlist}" sec:authorize="hasAnyRole('STUDENT','MEMBER')" th:text="#{nav.wishlist}">Wishlist</a>
-            <a th:href="@{/catalog/purchase-requests}" th:text="#{nav.acquisitions}">Acquisitions</a>
+            <a th:href="@{/catalog/purchase-requests}" sec:authorize="isAuthenticated()" th:text="#{nav.acquisitions}">Acquisitions</a>
             <a th:href="@{/reports}" sec:authorize="hasAnyRole('ADMIN','LIBRARIAN','SUPER_ADMIN','LIBRARY_ADMIN')" th:text="#{nav.reports}">Reports</a>
             <a th:href="@{/admin/users}" sec:authorize="hasAnyRole('ADMIN','SUPER_ADMIN','LIBRARY_ADMIN')" th:text="#{nav.settings}">Settings</a>
         </nav>
@@ -53,7 +53,7 @@
             </div>
 
             <!-- Notifications Bell -->
-            <a th:href="@{/notifications}" class="btn-link" title="Notifications" aria-label="Notifications" style="text-decoration:none; font-size:1.1rem; padding:4px 8px;">
+            <a th:href="@{/notifications}" sec:authorize="isAuthenticated()" class="btn-link" title="Notifications" aria-label="Notifications" style="text-decoration:none; font-size:1.1rem; padding:4px 8px;">
                 🔔
             </a>
 
@@ -61,10 +61,16 @@
             <button type="button" class="btn-link" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle color theme" onclick="toggleTheme()" style="padding: 6px 8px;">
                 🌓
             </button>
-            <span class="user-chip" sec:authentication="name">User</span>
-            <form th:action="@{/logout}" method="post" style="display:inline; margin:0;">
-                <button type="submit" class="btn-link" th:text="#{nav.logout}">Logout</button>
-            </form>
+            <div sec:authorize="isAuthenticated()" style="display:inline-flex; align-items:center; gap:8px;">
+                <span class="user-chip" sec:authentication="name">User</span>
+                <form th:action="@{/logout}" method="post" style="display:inline; margin:0;">
+                    <button type="submit" class="btn-link" th:text="#{nav.logout}">Logout</button>
+                </form>
+            </div>
+            <div sec:authorize="!isAuthenticated()" style="display:inline-flex; align-items:center; gap:8px;">
+                <a th:href="@{/login}" class="btn-link" style="text-decoration:none; font-weight:600; color:white;">Login</a>
+                <a th:href="@{/register}" class="btn btn-primary" style="padding:4px 12px; font-size:0.85rem; text-decoration:none;">Register</a>
+            </div>
         </div>
     </div>
 </div>
